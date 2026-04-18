@@ -7,49 +7,41 @@
 <style>
 body {
     font-family: Arial;
-    text-align: center;
     background: #f4f4f4;
+    text-align: center;
 }
-
-#formulario, #app {
+.container {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 350px;
+    border-radius: 10px;
+}
+input, select, button {
+    margin: 5px;
+    padding: 8px;
     width: 90%;
-    max-width: 600px;
-    margin: auto;
 }
-
-iframe {
-    width: 100%;
-    height: 600px;
+button {
+    background: #4CAF50;
+    color: white;
     border: none;
 }
-
-.oculto {
-    display: none;
-}
 </style>
-</head>
 
+</head>
 <body>
 
-<!-- FORMULARIO GOOGLE -->
-<div id="formulario">
-    <h2>📋 Completa el formulario</h2>
-
-    <iframe id="googleForm"
-        src="https://docs.google.com/forms/d/e/1FAIpQLSdCxjzPD1VsaU0VG8dSRPepEBkOBZr0CfpniF2mrVZqMJxRZg/viewform?embedded=true">
-    </iframe>
-</div>
-
-<!-- APP CONTABLE -->
-<div id="app" class="oculto">
-
+<div class="container">
     <h2>📊 Contabilidad Simplificada</h2>
 
     <p>Ingresos: $<span id="ingresos">0</span></p>
     <p>Gastos: $<span id="gastos">0</span></p>
     <h3>Balance: $<span id="balance">0</span></h3>
+</div>
 
-    <hr>
+<div class="container">
+    <h3>➕ Agregar Movimiento</h3>
 
     <select id="tipo">
         <option value="ingreso">Ingreso</option>
@@ -59,44 +51,53 @@ iframe {
     <input id="monto" placeholder="Monto">
     <input id="desc" placeholder="Descripción">
 
-    <button onclick="agregar()">Agregar</button>
+    <button onclick="agregar()">Guardar</button>
+</div>
 
+<div class="container">
+    <h3>📒 Libro de Caja</h3>
     <ul id="lista"></ul>
+</div>
 
+<div class="container">
+    <h3>🏢 Datos Empresa</h3>
+    <input id="nombre" placeholder="Nombre">
+    <input id="rut" placeholder="RUT">
+    <select id="tipoEmpresa">
+        <option>Microempresa</option>
+        <option>Pequeña</option>
+        <option>Mediana</option>
+    </select>
+    <button onclick="guardarEmpresa()">Guardar</button>
+    <p id="empresaInfo"></p>
+</div>
+
+<div class="container">
+    <h3>📅 Obligaciones</h3>
+    <ul>
+        <li>Formulario 29</li>
+        <li>Pago IVA</li>
+        <li>Declaración anual</li>
+    </ul>
+</div>
+
+<div class="container">
+    <h3>📝 Encuesta</h3>
+    <input id="ayuda" placeholder="¿En qué necesitas ayuda?">
+    <input id="ingresoMensual" placeholder="Ingreso mensual">
+    <button onclick="encuesta()">Enviar</button>
+</div>
+
+<div class="container">
+    <h3>⭐ Calificar App</h3>
+    <input id="nota" placeholder="Nota 1-5">
+    <input id="comentario" placeholder="Comentario">
+    <button onclick="calificar()">Enviar</button>
 </div>
 
 <script>
 let movimientos = [];
 
-// Detectar envío del formulario (simulado)
-window.addEventListener("message", function(event) {
-    if (event.data === "submitted") {
-        mostrarApp();
-    }
-});
-
-// Método alternativo (más confiable)
-setTimeout(() => {
-    let form = document.getElementById("googleForm");
-
-    form.onload = function() {
-        // Detecta si cambió la URL interna del iframe (cuando se envía)
-        try {
-            let url = form.contentWindow.location.href;
-
-            if (url.includes("formResponse")) {
-                mostrarApp();
-            }
-        } catch (e) {}
-    };
-}, 1000);
-
-function mostrarApp() {
-    document.getElementById("formulario").style.display = "none";
-    document.getElementById("app").classList.remove("oculto");
-}
-
-// FUNCIONES APP
 function agregar() {
     let tipo = document.getElementById("tipo").value;
     let monto = parseFloat(document.getElementById("monto").value);
@@ -124,6 +125,23 @@ function actualizar() {
     document.getElementById("ingresos").innerText = ingresos;
     document.getElementById("gastos").innerText = gastos;
     document.getElementById("balance").innerText = ingresos - gastos;
+}
+
+function guardarEmpresa() {
+    let nombre = document.getElementById("nombre").value;
+    let rut = document.getElementById("rut").value;
+    let tipo = document.getElementById("tipoEmpresa").value;
+
+    document.getElementById("empresaInfo").innerText =
+        `Empresa: ${nombre} | RUT: ${rut} | Tipo: ${tipo}`;
+}
+
+function encuesta() {
+    alert("Encuesta enviada ✅");
+}
+
+function calificar() {
+    alert("Gracias por tu calificación ⭐");
 }
 </script>
 
